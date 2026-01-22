@@ -1,0 +1,45 @@
+@if(isOpen()){
+<div class="container">
+    <div class="modal fade show d-block" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+           
+            <div class="container g-3 modal-content">
+                  <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Productos</h1>
+                <button type="button" class="btn-close" (click)="close()"></button>
+            </div>
+                <form id="productForm" [formGroup]="form" (ngSubmit)="save()">
+                    @if(isEditMode){
+                    <div class="mb-3">
+                        <label for="id" class="form-label">Id</label>
+                        <input formControlName="id" type="text" class="form-control" id="id">
+                    </div>
+                    }
+                    <div class="mb-3">
+                        <label for="Name" class="form-label">Nombre</label>
+                        <input formControlName="name" type="text" class="form-control" id="Name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Precio</label>
+                        <input formControlName="price" type="number" class="form-control" step="0.01" id="price">
+                    </div>
+                    <div class="mb-3">
+                        <label for="stock" class="form-label">Existencia</label>
+                        <input formControlName="stock" type="number" class="form-control" id="stock">
+                    </div>
+
+                </form>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" (click)="close()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary" form="productForm" [disabled]="form.invalid">
+                        Guardar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}
